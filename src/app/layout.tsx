@@ -19,10 +19,10 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: {
-    template: "%s | bugbook",
-    default: "bugbook",
+    template: "%s | theInsta",
+    default: "theInsta",
   },
-  description: "The social media app for powernerds",
+  description: "The social media app for developers",
 };
 
 export default function RootLayout({

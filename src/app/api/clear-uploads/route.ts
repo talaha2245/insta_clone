@@ -29,11 +29,16 @@ export async function GET(req: Request) {
       },
     });
 
-    new UTApi().deleteFiles(
-      unusedMedia.map(
-        (m) =>
-          m.url.split(`/a/${process.env.NEXT_PUBLIC_UPLOADTHING_APP_ID}/`)[1],
-      ),
+    await new UTApi().deleteFiles(
+      unusedMedia
+        .map((m) => {
+          // file.ufsUrl format: https://APP_ID.ufs.sh/f/KEY
+          const ufsMatch = m.url.match(/\/f\/([^/]+)$/);
+          if (ufsMatch) return ufsMatch[1];
+          // Legacy format fallback: https://utfs.io/a/APP_ID/KEY
+          return m.url.split(`/a/${process.env.NEXT_PUBLIC_UPLOADTHING_APP_ID}/`)[1];
+        })
+        .filter(Boolean) as string[],
     );
 
     await prisma.media.deleteMany({

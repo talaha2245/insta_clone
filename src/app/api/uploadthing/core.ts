@@ -25,13 +25,18 @@ export const fileRouter = {
           `/a/${process.env.NEXT_PUBLIC_UPLOADTHING_APP_ID}/`,
         )[1];
 
-        await new UTApi().deleteFiles(key);
+        if (key) {
+          await new UTApi().deleteFiles(key);
+        } else {
+          const fallbackKey = oldAvatarUrl.split("/f/")[1];
+          if (fallbackKey) {
+            await new UTApi().deleteFiles(fallbackKey);
+          }
+        }
       }
 
-      const newAvatarUrl = file.url.replace(
-        "/f/",
-        `/a/${process.env.NEXT_PUBLIC_UPLOADTHING_APP_ID}/`,
-      );
+      // file.ufsUrl is the canonical URL per current UploadThing SDK docs
+      const newAvatarUrl = file.ufsUrl;
 
       await Promise.all([
         prisma.user.update({
@@ -64,11 +69,9 @@ export const fileRouter = {
     .onUploadComplete(async ({ file }) => {
       const media = await prisma.media.create({
         data: {
-          url: file.url.replace(
-            "/f/",
-            `/a/${process.env.NEXT_PUBLIC_UPLOADTHING_APP_ID}/`,
-          ),
-          type: file.type.startsWith("image") ? "IMAGE" : "VIDEO",
+          // file.ufsUrl is the canonical URL per current UploadThing SDK docs
+          url: file.ufsUrl,
+          type: file.type.startsWith("image/") ? "IMAGE" : "VIDEO",
         },
       });
 

@@ -16,9 +16,9 @@ export default function SearchField() {
   }
 
   return (
-    <form onSubmit={handleSubmit} method="GET" action="/search">
-      <div className="relative">
-        <Input name="q" placeholder="Search" className="pe-10" />
+    <form onSubmit={handleSubmit} method="GET" action="/search" className="w-full">
+      <div className="relative w-full">
+        <Input name="q" placeholder="Search" className="pe-10 bg-secondary/50 border-none focus-visible:ring-1 focus-visible:ring-primary/20 transition-all" />
         <SearchIcon className="absolute right-3 top-1/2 size-5 -translate-y-1/2 transform text-muted-foreground" />
       </div>
     </form>

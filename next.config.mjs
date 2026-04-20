@@ -7,11 +7,30 @@ const nextConfig = {
   },
   serverExternalPackages: ["@node-rs/argon2"],
   images: {
+    dangerouslyAllowSVG: true,
     remotePatterns: [
+      {
+        // Legacy utfs.io CDN — keep for existing stored URLs
+        protocol: "https",
+        hostname: "utfs.io",
+        pathname: `/a/x083086k6k/*`,
+      },
       {
         protocol: "https",
         hostname: "utfs.io",
-        pathname: `/a/${process.env.NEXT_PUBLIC_UPLOADTHING_APP_ID}/*`,
+        pathname: `/f/*`,
+      },
+      {
+        // Current ufs.sh CDN — file.ufsUrl returns this format
+        protocol: "https",
+        hostname: `x083086k6k.ufs.sh`,
+        pathname: `/f/*`,
+      },
+      {
+        // Dicebear avatars used by seed data
+        protocol: "https",
+        hostname: "api.dicebear.com",
+        pathname: "/**",
       },
     ],
   },

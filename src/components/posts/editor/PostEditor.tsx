@@ -76,15 +76,15 @@ export default function PostEditor() {
   }
 
   return (
-    <div className="flex flex-col gap-5 rounded-2xl bg-card p-5 shadow-sm">
+    <div className="flex flex-col gap-5 rounded-2xl bg-card p-5 premium-border">
       <div className="flex gap-5">
         <UserAvatar avatarUrl={user.avatarUrl} className="hidden sm:inline" />
         <div {...rootProps} className="w-full">
           <EditorContent
             editor={editor}
             className={cn(
-              "max-h-[20rem] w-full overflow-y-auto rounded-2xl bg-background px-5 py-3",
-              isDragActive && "outline-dashed",
+              "max-h-[20rem] w-full overflow-y-auto rounded-2xl bg-background px-5 py-3 post-editor-inner",
+              isDragActive && "outline-dashed outline-primary",
             )}
             onPaste={onPaste}
           />
